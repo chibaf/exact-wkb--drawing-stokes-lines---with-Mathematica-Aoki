@@ -1,0 +1,2363 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    126453,       2355]
+NotebookOptionsPosition[     67615,       1259]
+NotebookOutlinePosition[    125978,       2350]
+CellTagsIndexPosition[    125935,       2347]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{"Q", ",", "z0", ",", "phi", ",", "plotStokes"}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Q", "[", "z_", "]"}], ":=", 
+    RowBox[{
+     RowBox[{"z", "^", "2"}], "-", "1"}]}], ";"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Example", ":", 
+     RowBox[{"simple", " ", "turning", " ", "points", " ", "at", " ", "z"}]}],
+     "=", 
+    RowBox[{"+", 
+     RowBox[{"-", "1"}]}]}], "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"z0", "=", "1"}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Numerical", " ", "or", " ", "symbolic", " ", "phase", " ", "integral"}], 
+    ";", 
+    RowBox[{
+     RowBox[{"NIntegrate", " ", "avoids", " ", "messy", " ", "branch"}], "-", 
+     
+     RowBox[{"cut", " ", "expressions"}]}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"phi", "[", 
+     RowBox[{"z_", "?", "NumericQ"}], "]"}], ":=", 
+    RowBox[{"NIntegrate", "[", 
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"Q", "[", "t", "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"t", ",", "z0", ",", "z"}], "}"}], ",", 
+      RowBox[{"Method", "->", "\"\<GaussKronrodRule\>\""}]}], "]"}]}], ";"}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"tps", "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Re", "[", "#", "]"}], ",", 
+        RowBox[{"Im", "[", "#", "]"}]}], "}"}], "&"}], "/@", 
+     RowBox[{"(", 
+      RowBox[{"z", "/.", " ", 
+       RowBox[{"NSolve", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"Q", "[", "z", "]"}], "==", "0"}], ",", "z"}], "]"}]}], 
+      ")"}]}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{"Show", "[", 
+  RowBox[{
+   RowBox[{"ContourPlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Im", "[", 
+         RowBox[{"phi", "[", 
+          RowBox[{"x", "+", 
+           RowBox[{"I", " ", "y"}]}], "]"}], "]"}], "==", "0"}], ",", 
+       RowBox[{
+        RowBox[{"Re", "[", 
+         RowBox[{"phi", "[", 
+          RowBox[{"x", "+", 
+           RowBox[{"I", " ", "y"}]}], "]"}], "]"}], "==", "0"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+     RowBox[{"ContourStyle", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Thick", ",", "Crimson"}], "]"}], "}"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Im", 
+           RowBox[{"(", "phi", ")"}]}], "=", "0"}], "*)"}], 
+        RowBox[{"{", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Dashed", ",", "RoyalBlue"}], "]"}], "}"}]}], "        ", 
+       RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"Re", 
+          RowBox[{"(", "phi", ")"}]}], "=", "0"}], "*)"}], "}"}]}], ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"Placed", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"\"\<Im(\[CapitalPhi]) = 0\>\"", 
+          ",", "\"\<Re(\[CapitalPhi]) = 0\>\""}], "}"}], ",", "Top"}], 
+       "]"}]}], ",", 
+     RowBox[{"PerformanceGoal", "->", "\"\<Quality\>\""}], ",", 
+     RowBox[{"PlotPoints", "->", "60"}]}], "]"}], ",", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"PointSize", "[", "Large", "]"}], ",", "Black", ",", 
+      RowBox[{"Point", "[", "tps", "]"}]}], "}"}], "]"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Re(z)\>\"", ",", "\"\<Im(z)\>\""}], "}"}]}], ",", 
+   RowBox[{"AspectRatio", "->", "1"}]}], "]"}], "\n"}], "Input",
+ CellChangeTimes->{{4.007311906677924*^9, 4.0073119066780033`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"d3081fb9-0bfc-4e7c-b91b-f37d9c2ef314"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "slwcon", 
+   "\"Numerical integration converging too slowly; suspect one of the \
+following: singularity, value of the integration is 0, highly oscillatory \
+integrand or WorkingPrecision too small.\"", 2, 6, 1, 30038254841554412739, 
+   "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.007311911571783*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"f751441c-931b-4f89-a604-a35096c84c08"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "ncvb", 
+   "\"NIntegrate failed to converge to prescribed accuracy after \
+\\!\\(\\*RowBox[{\\\"9\\\"}]\\) recursive bisections in \
+\\!\\(\\*RowBox[{\\\"t\\\"}]\\) near \\!\\(\\*RowBox[{\\\"{\\\", \\\"t\\\", \
+\\\"}\\\"}]\\) = \\!\\(\\*RowBox[{\\\"{\\\", RowBox[{RowBox[{\\\"-\\\", \
+\\\"0.004804086772258772`\\\"}], \\\"-\\\", RowBox[{\\\"0.7177102534127913`\\\
+\", \\\" \\\", \\\"\[ImaginaryI]\\\"}]}], \\\"}\\\"}]\\). NIntegrate obtained \
+\\!\\(\\*RowBox[{RowBox[{\\\"-\\\", \\\"0.3141000508340216`\\\"}], \\\"-\\\", \
+RowBox[{\\\"5.851787503861517`\\\", \\\" \\\", \\\"\[ImaginaryI]\\\"}]}]\\) \
+and \\!\\(\\*RowBox[{\\\"0.0022859764327309595`\\\"}]\\) for the integral and \
+error estimates.\"", 2, 6, 2, 30038254841554412739, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.0073119115913258`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"9bcbd962-2b14-42c9-adf3-810dfc48ae00"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "slwcon", 
+   "\"Numerical integration converging too slowly; suspect one of the \
+following: singularity, value of the integration is 0, highly oscillatory \
+integrand or WorkingPrecision too small.\"", 2, 6, 3, 30038254841554412739, 
+   "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.00731191159267*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"c301713e-60c4-4df7-bfbd-0baf5213b69b"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "ncvb", 
+   "\"NIntegrate failed to converge to prescribed accuracy after \
+\\!\\(\\*RowBox[{\\\"9\\\"}]\\) recursive bisections in \
+\\!\\(\\*RowBox[{\\\"t\\\"}]\\) near \\!\\(\\*RowBox[{\\\"{\\\", \\\"t\\\", \
+\\\"}\\\"}]\\) = \\!\\(\\*RowBox[{\\\"{\\\", RowBox[{RowBox[{\\\"-\\\", \
+\\\"0.004804086772258772`\\\"}], \\\"-\\\", RowBox[{\\\"0.7177102534127913`\\\
+\", \\\" \\\", \\\"\[ImaginaryI]\\\"}]}], \\\"}\\\"}]\\). NIntegrate obtained \
+\\!\\(\\*RowBox[{RowBox[{\\\"-\\\", \\\"0.3141000508340216`\\\"}], \\\"-\\\", \
+RowBox[{\\\"5.851787503861517`\\\", \\\" \\\", \\\"\[ImaginaryI]\\\"}]}]\\) \
+and \\!\\(\\*RowBox[{\\\"0.0022859764327309595`\\\"}]\\) for the integral and \
+error estimates.\"", 2, 6, 4, 30038254841554412739, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.007311911593646*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"0478b28a-8331-4e6c-93cd-e713395deddf"],
+
+Cell[BoxData[
+ TemplateBox[{
+   GraphicsBox[{{
+      GraphicsComplexBox[CompressedData["
+1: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
+GSq5wbVy5vsE1aHc7IHJ2emqrkvBhFrLE1TJ8Ieb+sSla1xwt96FW9aNTFdV
+jKzjNYonqC8eC4pODk5XfUP3rukW/FlNqLH63pH36RoXvNJvY9/uC0pXf+4a
+1+bSiM/q7an9b1a9TVdLT55qdr/JZ+UW4Bmx40O6xgUPbD3l6zJLurq4vsnM
+0ypeba1frXWh6HTl3DAp0vH3eJV69XLeB44ZGgc8erpfa/eCdj10ef19v4bx
+qkzsqmKd7HK18OGZ+4rG6+9PvRBU4NDYOBVdrfflXi0yNL7rgiGlvEr0zFCB
+wac7/7M5Vo3sPTt7/JIM1f+DKNq6a6zKGPnglyo7MjTeasuKjWa6eWSo36+2
+S+nqY1MXuy3J73czQ7UsPzbfkvM2vR5iMgo1t+WxqUV/7R9Qs3imxkt12DNk
+0ND+mapp42Gbmg6MUSeuZTR8bV+PT/cc2X2ndYxev467DtUb4Rqtii0ceGWZ
+b6aq4hXU+bIZrfbELS8fWsquj1Mu7fi3VrTWn+MnV84dXyNahZX4K8/22lka
+H7XfnqcfS9XPUm9KHT7efXeU2jCq+4Od27LU4BZjj7XqHaX1vX/okasxpaLU
+ozcFnBKysjS+6ZY890cN6PlVDfKp+eu9o5HqxbC1KTNmfVVN58zfuWVrpLY3
+N4rna+Q3NFI9Gnzi5STXr6rkiOuNHOtFKvdfCxwvH/JVVfF/UPnHmAhtD2d1
+zDvHXUWoGR2nzF4zLFvjmW4s1nfksdvZ6lAhR/ciQyNU4dY1OrR5ma0yyz4v
+MGpAhLbH+6cOq7u9a4Qar64WLBmTrfp/nH+tcma4cqu4edHUOg4+eRNHft0b
+FK7tf+Cxe3XXnghXr0t7x/pPcfCZWrylUw7OuaPPijOTljn4VC9YoJDX7+Ha
+P+UzQ5rU6h6uJnf+/V7mBQcfrpc7Mbxu/xYfHHwujPl53sz0MLV36K5ZA2Md
+fNbKB3Hrk8K0f5xy1do+MiZM3RnzebpThoPPidtZ77MvhqmXhrW6k93frp18
+OaL8njDtj7ft2rlg5eQwlZ1QPe3kHEefgZ5tZbHxYeq3v/okbFlg98eVhv24
+sG2Y9v9iz6ZySVXD1O0OK4/3lI4+9df59KmTFapeq6ZDV4Y4+gTti9vayxaq
++U/WenXr+fljqDqwf2unF05OPlyP97CjT6W3zZ18gr5/lr/18VDVyH1L97gu
+Tj5LKz/yPX4kVPOt5O3y8GP8/lBVa8i2noP6O/lUuzKvV+zYUOU7aZfr2B1O
+PqU31vN/OihU87kETVx2ZcKvoarZMHOO4y0nn0XWJnNr1Q5Vo8TofYvt8dyM
+W05xWSVDNV/M7ob1Xzb6HKJ+qpi5rn31PD7z34W/2R8Zop7eXfWHrJ/HZ5xZ
+9lJGYIjmozn4ImJ/Wxmipvda3/vJ1Dw+AV4DnJ8eDVHGgbzVkvfm8fkwdGDx
+Y7tDNP+N75vCm0duCFFLyzf48YNLHp+3W603qgwJUV4zviZPzs7j8yXy/HfO
+g0NUrn4q01pkwNWmB7LV9vIlNwwIz2MW7TF65XdjslW/XosLngrIY/J67tgv
+Yn+cdx6zYueMxt3zZuu6gBrnd4bGBHxVdz1utdi1N499P7Tp1vyzX5Vo2nxm
+w7V5TNafAuPK7TNn5DHXZNd4uanrV12XsOuxfJ9W6Ku61WKlNaVjHnPdrQPf
+brXZ/bNrt+VOrfOYrL+bijr39KiUx5y5enGBZduzdB1ExMRdewa0tcdV7/YV
+XpPkZO7snzJqwM9ZavXP836pGu9ksv14nNSx67BHTub7LZ+ulHuZqZ6M7bJ/
+wz9OZlCXcncercpUmbaum9efdjLZPvU6XL63YZcHXFg2/96iTF2n8e3IMqnx
+CzPVh5iFXj8tdzIvLyowdXSFTLW9/4Bf8w9zMtk+VkxMGlJ1gP3vQb2dLF4Z
+ui7k699ZQXUvZqjMuVtG1qjvZE5uP/F+99EZanuPXrOeF3My2Z7PSTySr0k+
+JzPpyoZux5wydB2K77S0t3vs/mhX2YyN3d87mvWflS7+7lS68lxd4Uqyn6PJ
+cdex7Ki6c10czS2zlx3N7pSu617UnWnTapVKV/lntKh1Zouj2cqx1uLCkWnq
+Vb3Fd2ctdzQ5Dqv9uplX6HhHc8a+2ZUyN6bpOpsdvY4+DfotTRVv4NewSRtH
+s9zQvQWf10tT+To63evU1NHkOKx+x3G3NpV2NIfuP3p9x+NUXdfzeNP+ZicW
+p9rjm9qeCbEOps+NIbubzkpVbUSnEsujHUyOw6oNfjli4l0Hc3y3TpVk8VTV
+9ktI/gW+DmbjV3tml/k2VYX5zH6ZfsLB5Djs46KsV1FHHcyxC35N+/F6iq5D
+ynDrtK3I+RSVN83/yrJFDuZOi7XM3P4pqnnBKUOPDnUwOe7yr6HqVOrjYC5L
+6/DlRFKyrnvy+vpPgUR7HHb3Xv89/rUdTMeKo+Kc9yarBYuLfHEp4WBy3NVk
+WkrbTU4O5qm2oyac+yVZ11nNO3K2iF/+ZGVtlFngumu2ODpg37VlQUnq03yP
+LfP2Zus+npsrx4yZOSlbtJq9sHbjxUm6riv6wO1OS39OUglPd7XpXj5brN66
+saJvuSTV5FPTSuMKZuu+njK/x/Tp6v9VvJq88PUvnl90HVmVAfsuFBr1Rd14
+fKLPlBVfxb+T859fP/SLmrtqU4Xfln7VfT5/lmz/68sRX8U/M/rPntPkiyq3
+8NLjS43sf69vZjmnJ6oK3v+uWB6bpft8No1Z37asNUs8uXxhqDyYqOvcet2Y
+9tfo9YnKtnpDkzN7skR4WlzLo60SVflmKx+t/j1L9/1MOjdl5pDOWSK0bf9H
+w98k6Lq6AwcaV6l8JUEF9Kz9oElGpkgu8Lbdl8UJ6p/gZo67X2XqPqAG08LK
+/nwpU5QcNPbOuHIJus4vosSKiktfflbnx7o3GzYmUxTzf7nwovtndTt+Vd5v
+embqPqDOgF+UKZZlRWdPnvxZDTs1/euF7zNFUMqEPx4N+qzrDIvleRU+IyNe
+JQYY/WveyxCezd+n3U6OV6rgjV0lfDN0X5Bx/M32Sv9miI+TGu+p8yxe2YxK
+ax8vzRCtWrTbv3lPvPJuWSHN08jQfTyJ81zWn2qYIS5Oixtfq2m8roO8dqJE
+pwWV4tXqdjOXnrWmi/plktfWOR2nYop33zHBJV33kZT26TY8aF+6yPhyd/z5
+4Fhddxnv6WkWXRqrVLWS9Vp0TxeHCt+Z4F8pVrX6OGn6sIbpum9j3umNtrsO
+6eLHd6P+2jrEpus8L/wZsSHILUZFRSw4td4lTdRtUMItdneMSr218/yV82m6
+z+Kd06j+S6ekiZbP/FOinkSr2g8mjPAekSY2Z+Ybt+hStMo8//ffETXTdJ/E
+o1H3jp+rkia6JfyVNbtwtK5DfbMvpHHLuCj1VHXf/c2LVNGiSAGPTR2i1LTy
+6uqtk6m6r+Hckuw3ZzamiiUz6vm3WBGp62AfWsotTqkSqdoeXbhnkZkqjK9+
+KQvcIpTnqkff3q2eqvsUqgFeWKp4fPnshxktItSog8aHVckpIuHT3fwd4sN1
+HW5A4tGSb+xxUdG2h+76/Zsi1k3b8/zwT/Y4qWWAT/0TKbqvoOnY04M6jk0R
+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
+3w76tcVN17+DfljddH08+lc3XT/Pz+f6+m7w/+66/p79H9fng7287abr90E/
+fnDX9f18Pdf/8/O5PwD0oaO77h8AfSrvrvsL+PncfwD6MN5d9yeAPW3orvsX
++Pnc3wD6tdZd9z+AGx/mrvsjQL9buev+CdCns+66v4Lv5/4L0Ofe7ro/A86D
+pLvu3+B4gPs7+H25/wP0McJd94egv3bX/SOgvzvcdX/JD9hwpPtP2kG86K77
+U/h53L8C+lPZQ/e37Ib420P3v/D7cn8MxyvcP8PXc3/NdYj/3HX/DfofD92f
+w8/j/h3Q9yx33d+D/txD9/+A/nfx0P1BYC9Keuj+IfRfHrq/iO/n/iOwF7U9
+dH8Sxnseun+Jr+f+Jv4+7n9Cf+eh+6NAX4956P4p/j7ur0J/5qH7rzie4/4s
+9M8eun8L4wlP3d/F13P/F/pfD90fhv7RU/eP8ftxfxm/H/efoT/01P1p/H7c
+v8bP4/429H+euv8N/beH7o/j53H/HPpPT91fx8/j/jt+Hvfnof/01P17HN9y
+fx+PB/f/ob/01P2BfD33D2I84Kn7C9H/eur+Q/TPnro/kceP+xdBv9966v5G
+fj/uf+Tv4f5I9Neeun+Sn8f9lfx+3H/J8Tr3Z2I84Kn7N3m8ub8T/fMN3f+J
+8YCn7g/F+MVT94+Cfv92Q/eXov/31P2n/D3cnwr6OeKG7l/l9+P+Vh5v7n+F
+/UWCl+6PRfvhpftn0R566f5a1Gcv3X/L13N/Ll/P/buoz966vxftlZfu/0V7
+76X7gxfARsNb9w/z9dxfjPbaS/cfo/3w1v3JaJ+8dP8y2lsv3d+M+uyt+5/5
++7k/GuZ/lpfun+b9B/dXoz301v3XML5LvXR/Nu9PuH+br+f+bvQfXrr/G+2V
+t+4PR/vprfvHeXy5v5z3M9x/zuPF/enor7x0/zrqp7fub+fv5/533h9yfzzv
+h7h/nseX++vRX3jp/nvUT6X783m8uH+fr+f+ftRPpfv/+XrGB+D5ZvwA3m8x
+vgCPL+MPQPwZ6KXxCdBeKY1fgPbSW+Mb8PWMf4D1ikrjI/D+kfET+HrGV+D9
+GuMv8P6T8Rl4/TF+A8b3SuM78PWM/8Dfy/gQvN9m/AieP8aX4PFk/AlcXz4a
+n4Lnj/Er+HrGt4DxqeGj8S94/hgfg9cD42egv/TR+Bo8f4y/weuT8TnAvgz1
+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
+       "], {{{}, {}, 
+         TagBox[
+          TooltipBox[{
+            Directive[
+             RGBColor[0.24, 0.6, 0.8], 
+             AbsoluteThickness[2], 
+             Thickness[Large]], 
+            LineBox[CompressedData["
+1:eJwl10O0GIYSANAX27Ztu7Ft27Ztp43ttLFt27ZtW//m/MU9M8vZjBI1al+p
+XaCAgIDEQQIC/sTASAOCEozghCAkoQhNGMISjvBEICKRiEwUohKN6MQgJrGI
+TRziEo/4JCAhif7UQRKSkozkpCAlqUhNGtKSjvRkICOZyEwWspKN7OQgJ7nI
+TR7yko+/yE8BClKIwhShKMUoTglKUorSlKEs5ShPBSpSicpUoSrVqE4NalKL
+2tShLvWoTwMa0ojGNKEpzWhOC1rSita0oS3taE8HOtKJznShK93oTg960ove
+9KEv/ejPAAYyiMEMYSjDGM4IRjKK0YxhLOP4m38YzwQmMonJTGEq05jODGYy
+i9nMYS7zmM8CFrKIf/mPxSxhKctYzgpWsorVrGEt61jPBjayic1sYSvb2M4O
+drKL3exhL/vYzwEOcojDHOEoxzjOCU5yitOc4SznOM8FLnKJy1zhKte4zg1u
+covb3OEu97jPAx7yiMc84SnPeM4LXvKK17zhLe94zwc+8onPfOEr3/jOD37y
+i9/8af5ABCYIQQlGcEIQklCEJgxhCUd4IhCRSEQmClGJRnRiEJNYxCYOcYlH
+fBKQkEQkJglJSUZyUpCSVKQmDWlJR3oykJFMZCYLWclGdnKQk1zkJg95ycdf
+5KcABSlEYYpQlGIUpwQlKUVpylCWcpSnAhWpRGWqUJVqVKcGNalFbepQl3rU
+pwENaURjmtCUZjSnBS1pRWva0JY/w7s9HehIJzrTha50ozs96EkvetOHvvSj
+PwMYyCAGM4ShDGM4IxjJKEYzhrGM42/+YTwTmMgkJjOFqUxjOjOYySxmM4e5
+zGM+C1jIIv7lPxazhKUsYzkrWMkqVrOGtaxjPRvYyCY2s4WtbGM7O9jJLnaz
+h73sYz8HOMghDnOEoxzjOCc4ySlOc4aznOM8F7jIJS5zhatc4zo3uMktbnOH
+u9zjPg94yCMe84SnPOM5L3jJK17zhre84z0f+MgnPvOFr3zjOz/4yS9+82fx
+ByIwQQhKMIITgpCEIjRhCEs4whOBiEQiMlGISjSiE4OYxCI2cYhLPOKTgIQk
+IjFJSEoykpOClKQiNWlISzrSk4GMZCIzWchKNrKTg5zkIjd5yEs+/iI/BShI
+IQpThKIUozglKEkpSlOGspSjPBWoSCUqU4WqVKM6NahJLWpTh7rUoz4NaEgj
+GtOEpjSjOS1oSSta04a2tKM9HehIJzrTha50ozs96EkvetOHvvSjPwMYyCAG
+M4ShDGM4IxjJKEYzhrGM42/+YTwTmMgkJjOFqUxjOjOYySxmM4e5zGM+C1jI
+Iv7lPxazhKUsYzkrWMkqVrOGtaxjPRvYyCY2s4WtbGM7O9jJLnazh73sYz8H
+OMghDnOEoxzjOCc4ySlOc4aznOM8F7jIJS5zhatc4zo3uMktbnOHu9zjPg94
+yCMe84SnPOM5L3jJK17zhre84z0f+MgnPvOFr3zjOz/4yS9+8+foD0RgghCU
+YAQnBCEJRWjCEJZwhCcCEYlEZKIQlWhEJwYxiUVs4hCXeMQnAQlJFOT/f8j/
+AB+6hiQ=
+             "]], 
+            LineBox[CompressedData["
+1:eJwNxGeADgQAANBPlC3ZiWQchzucvY87485Zd9Yt64btzt6bMhqKijLKblL2
+Ksouo6iMIjOKsldD3o/3SqdkxmVkCQQCSSqbNRAoRxDlqUAwFalEZUIIpQpV
+qUYY1alBTWpRmzrUpR71aUBDGtGYcJrQlAgiaUZzWtCSKKJpRQytaUNb2tGe
+WOLoQEc60ZkuxJNAIkkk05VudKcHPUkhlTTS6UVv+tCXfvRnAAPJIJNBDGYI
+QxnGcEYwklGMZgxjGcd4JjCRSUxmClOZxou8xHRmMJNZvMwrvMprzOZ13mAO
+c3mTt3ibecznHd5lAQtZxGLe432WsJRlLGcFK1nFB3zIR3zMJ3zKatbwGZ+z
+lnWsZwMb2cRmtrCVbWznC75kBzv5iq/ZxW72sJd97OcA3/AtBznEYY7wHd9z
+lGP8wI/8xHFOcJJT/MwvnOYMv3KWc5znAhe5xG9c5gq/8wdXucaf/MV1bnCT
+W9zmDne5x30e8JC/+Yd/+Y9H/E8gWyCQhSfISjae5Cmyk4Oc5CI3echLPp4m
+P89QgIIUojBFKEoxnqU4z1GCkjxPKV6gNGUoSzmCKE8FgqlIJSoTQihVqEo1
+wqhODWpSi9rUoS71qE8DGtKIxoTThKZEEEkzmtOClkQRTStiaE0b2tKO9sQS
+Rwc60onOdCGeBBJJIpmudKM7PehJCqmkkU4vetOHvvSjPwMYSAaZDGIwQxjK
+MIYzgpGMYjRjGMs4xvMY4OKijw==
+             "]], 
+            LineBox[CompressedData["
+1:eJwNxGlgDgQAANBvtaUDSac7icrRQaGw0q1QjVyRSNK16ZZrbOzC7GSbHdiF
+3bOZbTqUIt2EqNB9UlG5y/vxXseJEWHhQYFAIFSzgwOBSOYwlyiimcd8Yogl
+jngSWMBCFpHIYpJIJoVU0khnCUvJIJMslpFNDrnksZwVrCSfAgopophVrGYN
+JZRSRjkVVFJFNWupoZZ11LGeehpoZAOv8wZv8hYbeZt32MS7vMdmtvA+W/mA
+D/mIj/mET/mMbWznc3awk118wW728CVf8TV72cd+vuFbvuN7fuBHfuJnfuFX
+fuN3DnCQP/iTvzjEYf7mH/7lCEc5xnFOcJJT/Mf/BEICgSDO4EyCCeEsmnA2
+53Au59GUZjTnfFpwAS25kIu4mEu4lMtoRWva0JZ2tKcDl9ORK+jElXSmC1dx
+NdfQlW50pwfXch3XcwM96cWN3ERv+tCXm7mFfvRnAKHcym0M5Hbu4E7u4m7u
+4V4GcR/3M5ghDOUBHuQhwhjGcB5mBCMZxWjG8AhjGcejjOcxJjCRx5nEE0zm
+SabwFE/zDM/yHOFEMJXneYEXeYmXeYVXmcZrTGcGM5nFbCKZw1yiiGYe84kh
+ljjiSWABC1lEIotJIpkUUkkjnSUsJYNMslhGNjnkksdyVrCSfAoopIhiVrGa
+NZRQShnlVFBJFdWspYZa1lHHeuppoJHT5w6tDg==
+             "]], 
+            LineBox[{1468, 1469, 1470, 1471, 1472, 1473}]}, 
+           RowBox[{
+             RowBox[{"Im", "[", 
+               RowBox[{"phi", "[", 
+                 RowBox[{
+                   TagBox["x", HoldForm], "+", 
+                   RowBox[{"\[ImaginaryI]", " ", 
+                    TagBox["y", HoldForm]}]}], "]"}], "]"}], "\[Equal]", 
+             "0"}]], Annotation[#, Im[
+             $CellContext`phi[
+             HoldForm[$CellContext`x] + 
+              Complex[0, 1] HoldForm[$CellContext`y]]] == 0, "Tooltip"]& ], 
+         TagBox[
+          TooltipBox[{
+            Directive[
+             RGBColor[0.95, 0.627, 0.1425], 
+             AbsoluteThickness[2], 
+             Dashing[{Small, Small}]], 
+            LineBox[CompressedData["
+1:eJwNw4dWSAEAANAXikoohFQkslPZGaFCQslIoZKSWcj4Mx9gNBRRUvbKDpUZ
+Sveec5Mq64pqQ4IguOq10CC47g1v2mCjTTZ7yxZbve0d27zrPdvt8L6dPrDL
+bh/6yMc+8anPfO4LX/rK1/b4xre+870f/Ogne/3sF7/aZ78DfvO7P/zpL387
+6B//+s8hh/1vEBYEIY5ytGMMNcyxjjPcCCMdb5QTnOgko41xslOcaqzTnO4M
+45xpvAkmOsvZJjnHZOc6zxTnu8CFLnKxS1xqqstMM90Ml7vCla5ytWtca6br
+XO8GN5rlJje7xWxzzHWr29xunjvMd6e73G2Bhe6xyL3uc78HLPagJZZ6yMMe
+scxyKzxqpcesstrj1njCk57ytGc8a611nvO8F6z3ope87BVHAJBuWLM=
+             "]], 
+            LineBox[CompressedData["
+1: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
+ngpUpBKVqUJVqvF/28Amwg==
+             "]], 
+            LineBox[CompressedData["
+1:eJwNw+dWiAEAANCvJKt4Bq/kjxFFZYUyQhSKCkWRWbYyorIlM5GUrMwGWYVk
+iyJy7zl3dGzSmMSQIAiqHBsRBOMc7wSjnOgko41xslOMNc54pzrN6c5wpgnO
+crZzTDTJuc5zvgtMdqGLXGyKS1xqqmkuc7krTDfDla4y0yyzXe0a15pjrutc
+b575bnCjBW5ys1vc6ja3W2iRO9zpLne7x73uc7/FlnjAgx7ysKUe8ahlllvh
+MY97wpOe8rRnPGul56zyvBe86CUve8Vqr1rjNa9b6w3rvGm9Dd6y0dve8a73
+vG+TD3zoIx/7xKc222KrbT7zue2+8KWvfO0bO+z0re98b5cf7Pajn/zsF7/6
+ze/+sMef/rLXPn/7x37/+s8Bg8ggCDHUQYY52HCHONRhDneEEUY60lH+B1nM
+fIQ=
+             "]]}, 
+           RowBox[{
+             RowBox[{"Re", "[", 
+               RowBox[{"phi", "[", 
+                 RowBox[{
+                   TagBox["x", HoldForm], "+", 
+                   RowBox[{"\[ImaginaryI]", " ", 
+                    TagBox["y", HoldForm]}]}], "]"}], "]"}], "\[Equal]", 
+             "0"}]], Annotation[#, Re[
+             $CellContext`phi[
+             HoldForm[$CellContext`x] + 
+              Complex[0, 1] HoldForm[$CellContext`y]]] == 0, 
+           "Tooltip"]& ]}}], {}}, {
+      PointSize[Large], 
+      GrayLevel[0], 
+      PointBox[{{-1., 0}, {1., 0}}]}}, {FrameLabel -> {
+       FormBox["\"Re(z)\"", TraditionalForm], 
+       FormBox["\"Im(z)\"", TraditionalForm]}, AspectRatio -> 1, 
+     DisplayFunction -> Identity, PlotInteractivity :> True, 
+     DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
+     Identity, Ticks -> {Automatic, Automatic}, AxesOrigin -> {0., 0.}, 
+     FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+     GridLines -> {None, None}, AxesLabel -> {None, None}, 
+     FrameLabel -> {{None, None}, {None, None}}, PlotInteractivity :> True, 
+     DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
+     Identity, PlotInteractivity :> True, 
+     DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 1, 
+     AxesLabel -> {None, None}, DisplayFunction :> Identity, Frame -> True, 
+     FrameLabel -> {{None, None}, {None, None}}, 
+     FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+     GridLinesStyle -> Directive[
+       GrayLevel[0.5, 0.4]], 
+     Method -> {
+      "DefaultBoundaryStyle" -> Automatic, 
+       "DefaultGraphicsInteraction" -> {
+        "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+         "Effects" -> {
+          "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+           "Droplines" -> {
+            "freeformCursorMode" -> True, 
+             "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+       "GridLinesInFront" -> True}, PlotRange -> {{-2.5, 2.5}, {-2.5, 2.5}}, 
+     PlotRangeClipping -> True, PlotRangePadding -> {{
+        Scaled[0.02], 
+        Scaled[0.02]}, {
+        Scaled[0.02], 
+        Scaled[0.02]}}, Ticks -> {Automatic, Automatic}}], 
+   FormBox[
+    FormBox[
+     TemplateBox[{"\"Im(\[CapitalPhi]) = 0\"", "\"Re(\[CapitalPhi]) = 0\""}, 
+      "LineLegend", DisplayFunction -> (FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.24, 0.6, 0.8], 
+                    AbsoluteThickness[2], 
+                    Thickness[Large]], {
+                    LineBox[{{0, 12.5}, {40, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.24, 0.6, 0.8], 
+                    AbsoluteThickness[2], 
+                    Thickness[Large]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {40, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #, 
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.95, 0.627, 0.1425], 
+                    AbsoluteThickness[2], 
+                    Dashing[{Small, Small}]], {
+                    LineBox[{{0, 12.5}, {40, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    RGBColor[0.95, 0.627, 0.1425], 
+                    AbsoluteThickness[2], 
+                    Dashing[{Small, Small}]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {40, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #2}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {"Columns" -> {{0.8, 0.5}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxDividers -> {"Columns" -> {{None}}, "Rows" -> {{None}}}, 
+             GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}}, 
+             GridBoxSpacings -> {"Columns" -> {{0}}, "Rows" -> {{1}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
+         False], TraditionalForm]& ), 
+      InterpretationFunction :> (RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.24, 0.6, 0.8]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}], ",", 
+                   RowBox[{"Thickness", "[", "Large", "]"}]}], "]"}], ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   
+                   TemplateBox[<|"color" -> RGBColor[0.95, 0.627, 0.1425]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"AbsoluteThickness", "[", "2", "]"}], ",", 
+                   RowBox[{"Dashing", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"Small", ",", "Small"}], "}"}], "]"}]}], "]"}]}], 
+             "}"}], ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2}], "}"}], ",", 
+           RowBox[{"LegendMarkers", "\[Rule]", "None"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", "}"}]}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Row\""}]}], "]"}]& ), 
+      Editable -> True], TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}, {
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {2, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "Above"}], "]"}]}], "]"}]& )]], "Output",
+ CellChangeTimes->{4.007311921517829*^9},
+ CellLabel->"Out[6]=",ExpressionUUID->"06855fae-34b5-4a02-8289-0a50c58e3e52"]
+}, Open  ]]
+},
+WindowSize->{808, 749},
+WindowMargins->{{28, Automatic}, {36, Automatic}},
+DockedCells->{
+  Cell[
+   BoxData[
+    DynamicModuleBox[{$CellContext`notebook$$}, 
+     GraphicsBox[{
+       InsetBox[
+        TemplateBox[{
+          PaneBox[
+           DynamicBox[
+            ToBoxes[
+             CodeInspector`LinterUI`Private`styleData["SectionHeader"][
+             "Code Analysis"], TraditionalForm]], 
+           BaselinePosition -> (Baseline -> Scaled[0.65])], 
+          TemplateBox[{8}, "Spacer1"], 
+          PaneBox[
+           
+           PaneSelectorBox[{{False, False} -> 
+             TemplateBox[{0}, "Spacer1"], {True, False} -> 
+             TemplateBox[{0}, "Spacer1"], {True, True} -> PaneBox[
+               InterpretationBox[
+                DynamicBox[
+                 FEPrivate`FrontEndResource[
+                 "FEExpressions", "PercolateAnimator"][Medium]], 
+                ProgressIndicator[Appearance -> "Percolate"], 
+                BaseStyle -> {"Deploy"}], BaselinePosition -> Scaled[0.05]], {
+              False, True} -> 
+             DynamicModuleBox[{
+               CodeInspector`LinterUI`Private`tracker$$ = 
+                CodeInspector`LinterUI`Private`DynamicTriggers`\
+dockedCellLintCounts}, 
+               DynamicWrapperBox[
+                DynamicBox[
+                 ToBoxes[
+                 CodeInspector`LinterUI`Private`tracker$$; \
+$CellContext`dockedCellSeverityCountsButton[$CellContext`notebook$$], 
+                  TraditionalForm], 
+                 TrackedSymbols :> {
+                  CodeInspector`LinterUI`Private`tracker$$}], 
+                If[
+                CodeInspector`LinterUI`Private`tracker$$ =!= 
+                 CodeInspector`LinterUI`Private`DynamicTriggers`\
+dockedCellLintCounts, CodeInspector`LinterUI`Private`tracker$$ = 
+                 CodeInspector`LinterUI`Private`DynamicTriggers`\
+dockedCellLintCounts]], DynamicModuleValues :> {}]}, 
+            Dynamic[FEPrivate`EvaluatorStatus["Local"]; {
+               
+               CodeInspector`LinterUI`Private`varValue[$CellContext`notebook$$\
+, "AnalysisInProgressQ"], 
+               TrueQ[
+                
+                CodeInspector`LinterUI`Private`varValue[$CellContext`notebook$\
+$, "DockedCellPresentQ"]]}], ImageSize -> Automatic], BaselinePosition -> 
+           Scaled[0.15]]}, "Row", DisplayFunction -> (PaneBox[
+           RowBox[{
+             TemplateSlotSequence[1, "\[InvisibleSpace]"]}], Alignment -> 
+           Baseline]& ), InterpretationFunction -> (RowBox[{"Row", "[", 
+            RowBox[{
+              RowBox[{"{", 
+                TemplateSlotSequence[1, ","], "}"}], ",", 
+              RowBox[{"Alignment", "\[Rule]", "Baseline"}]}], "]"}]& )], 
+        Offset[{8, 0}, {-1, 0}], {-1, 0}], 
+       InsetBox[
+        PaneSelectorBox[{
+         True -> DynamicModuleBox[{
+            CodeInspector`LinterUI`Private`hoverQ$$ = False, 
+             CodeInspector`LinterUI`Private`mouseDownQ$$ = False, 
+             CodeInspector`LinterUI`Private`fontColor$$}, 
+            ButtonBox[
+             DynamicWrapperBox[
+              FrameBox[
+               DynamicWrapperBox[
+                StyleBox[
+                 PaneBox[
+                 "\"Reanalyze Notebook\"", BaselinePosition -> Baseline, 
+                  ContentPadding -> True, FrameMargins -> None], StripOnInput -> 
+                 False, FontFamily -> "Source Sans Pro", FontSize -> 14, 
+                 FontWeight -> Plain, FontColor -> 
+                 Dynamic[CodeInspector`LinterUI`Private`fontColor$$]], 
+                CodeInspector`LinterUI`Private`fontColor$$ = Which[
+                  TrueQ[
+                   Not[
+                    
+                    OptionValue[{
+                    ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                    "ActiveQ"]]], 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "TextInactiveColor"], 
+                  CodeInspector`LinterUI`Private`hoverQ$$, 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "TextHoverColor"], True, 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "TextColor"]]], Alignment -> {Center, Center}, Background -> 
+               Dynamic[
+                 Which[
+                  TrueQ[
+                   Not[
+                    
+                    OptionValue[{
+                    ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                    "ActiveQ"]]], 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "BackInactiveColor"], 
+                  And[
+                  CodeInspector`LinterUI`Private`hoverQ$$, 
+                   CodeInspector`LinterUI`Private`mouseDownQ$$], 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "BackMouseDownColor"], 
+                  CodeInspector`LinterUI`Private`hoverQ$$, 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "BackHoverColor"], True, 
+                  
+                  OptionValue[{
+                   ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                   "BackColor"]]], ContentPadding -> False, DefaultBaseStyle -> 
+               "HighlightedInput", FrameMargins -> {{9, 9}, {0, 0}}, 
+               FrameStyle -> Dynamic[
+                 Directive[
+                  AbsoluteThickness[0.5], 
+                  Which[
+                   TrueQ[
+                    Not[
+                    
+                    OptionValue[{
+                    ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                    "ActiveQ"]]], 
+                   
+                   OptionValue[{
+                    ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                    "EdgeInactiveColor"], 
+                   CodeInspector`LinterUI`Private`hoverQ$$, 
+                   
+                   OptionValue[{
+                    ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                    "EdgeHoverColor"], True, 
+                   
+                   OptionValue[{
+                    ImageSize -> {Automatic, 19}, 
+                    FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                    Baseline, Alignment -> {Center, Center}, Method -> 
+                    "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                    "TextHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                    "BackHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                    CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                    "EdgeHoverColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                    CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, 
+                    "EdgeColor"]]]], ImageSize -> {Automatic, 19}, 
+               RoundingRadius -> 3, StripOnInput -> False], 
+              CodeInspector`LinterUI`Private`hoverQ$$ = 
+               CurrentValue["MouseOver"]; 
+              CodeInspector`LinterUI`Private`mouseDownQ$$ = 
+               CurrentValue["MouseButtonTest"]], 
+             Appearance -> {
+              "Default" -> 
+               Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 
+                  0, 0, 255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 
+                  0, 0}, {0, 0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 
+                  255}, {255, 255, 255, 255}}}], "Byte", ColorSpace -> "RGB", 
+                 ImageResolution -> {72, 72}, Interleaving -> True], "Hover" -> 
+               Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 
+                  0, 0, 255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 
+                  0, 0}, {0, 0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 
+                  255}, {255, 255, 255, 255}}}], "Byte", ColorSpace -> "RGB", 
+                 ImageResolution -> {72, 72}, Interleaving -> True], 
+               "Pressed" -> 
+               Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 
+                  0, 0, 255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 
+                  0, 0}, {0, 0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 
+                  255}, {255, 255, 255, 255}}}], "Byte", ColorSpace -> "RGB", 
+                 ImageResolution -> {72, 72}, Interleaving -> True]}, 
+             BaselinePosition -> Baseline, 
+             ButtonFunction :> (
+              If[OptionValue[{
+                  ImageSize -> {Automatic, 19}, 
+                   FrameMargins -> {9 {1, 1}, 0 {1, 1}}, BaselinePosition -> 
+                   Baseline, Alignment -> {Center, Center}, Method -> 
+                   "Preemptive", "ActiveQ" -> True, "TextColor" -> 
+                   CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+                   "TextHoverColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextHover"], "TextInactiveColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonTextInactive"], "BackColor" -> 
+                   CodeInspector`LinterUI`Private`colorData["ButtonBack"], 
+                   "BackHoverColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackHover"], "BackMouseDownColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackMouseDown"], "BackInactiveColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonBackInactive"], "EdgeColor" -> 
+                   CodeInspector`LinterUI`Private`colorData["ButtonEdge"], 
+                   "EdgeHoverColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeHover"], "EdgeInactiveColor" -> 
+                   CodeInspector`LinterUI`Private`colorData[
+                    "ButtonEdgeInactive"]}, {Method -> "Queued"}, "ActiveQ"] =!= 
+                False, 
+                CodeInspector`LinterUI`Private`attachAnalysisAction[
+                 EvaluationNotebook[]]]; 
+              CodeInspector`LinterUI`Private`mouseDownQ$$ = False), 
+             ContentPadding -> False, Evaluator -> Automatic, Method -> 
+             "Queued"], DynamicModuleValues :> {}], False -> ButtonBox[
+            FrameBox[
+             StyleBox[
+             "\"Analyze Notebook\"", StripOnInput -> False, FontFamily -> 
+              "Source Sans Pro", FontSize -> 14, FontWeight -> Plain, 
+              FontColor -> Dynamic[
+                CodeInspector`LinterUI`Private`colorData["ButtonText"]]], 
+             Alignment -> {Center, Center}, Background -> Dynamic[
+               CodeInspector`LinterUI`Private`colorData["ButtonBack"]], 
+             BaselinePosition -> Baseline, DefaultBaseStyle -> 
+             "HighlightedInput", FrameMargins -> {{9, 9}, {0, 0}}, FrameStyle -> 
+             Dynamic[
+               If[
+                CurrentValue["MouseOver"], 
+                CodeInspector`LinterUI`Private`colorData["ButtonEdgeHover"], 
+                CodeInspector`LinterUI`Private`colorData["ButtonEdge"]]], 
+             ImageSize -> {Automatic, 19}, StripOnInput -> False], 
+            Appearance -> {
+             "Default" -> 
+              Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 
+                 0, 0, 255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0,
+                  0}, {0, 0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 
+                 255}, {255, 255, 255, 255}}}], "Byte", ColorSpace -> "RGB", 
+                ImageResolution -> {72, 72}, Interleaving -> True], "Hover" -> 
+              Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 
+                 0, 0, 255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0,
+                  0}, {0, 0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 
+                 255}, {255, 255, 255, 255}}}], "Byte", ColorSpace -> "RGB", 
+                ImageResolution -> {72, 72}, Interleaving -> True], "Pressed" -> 
+              Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 
+                 0, 0, 255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0,
+                  0}, {0, 0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 
+                 255}, {255, 255, 255, 255}}}], "Byte", ColorSpace -> "RGB", 
+                ImageResolution -> {72, 72}, Interleaving -> True]}, 
+            ButtonFunction :> (CurrentValue[
+                EvaluationNotebook[], DockedCells] = 
+              With[{$CellContext`dockedCells = CurrentValue[
+                   EvaluationNotebook[], DockedCells]}, 
+                Pick[$CellContext`dockedCells, 
+                 Map[Quiet[
+                    Options[#, CellTags]] =!= {
+                   CellTags -> 
+                    "CodeAnalysisDockedCell"}& , $CellContext`dockedCells]]]; 
+             Needs["CodeInspector`"]; 
+             CodeInspector`AttachAnalysis[$CellContext`notebook$$]), 
+            Evaluator -> Automatic, Method -> "Queued"]}, 
+         Dynamic[FEPrivate`EvaluatorStatus["Local"]; TrueQ[
+            
+            CodeInspector`LinterUI`Private`varValue[$CellContext`notebook$$, 
+             "DockedCellPresentQ"]]], ImageSize -> Automatic], 
+        Offset[{-26, 0}, {1, 0}], {1, 0}], 
+       TagBox[
+        TagBox[
+         TooltipBox[{{
+            GrayLevel[0.6], 
+            DiskBox[
+             Offset[{-11, 0}, {1, 0}], 
+             Offset[6]]}, {
+            GrayLevel[0.97], 
+            AbsoluteThickness[1.5], 
+            CapForm["Round"], 
+            LineBox[{{
+               Offset[{-13, 2}, {1, 0}], 
+               Offset[{-9, -2}, {1, 0}]}, {
+               Offset[{-13, -2}, {1, 0}], 
+               Offset[{-9, 2}, {1, 0}]}}]}}, "\"Close analysis\"", 
+          TooltipDelay -> 0, TooltipStyle -> "TextStyling"], 
+         Annotation[#, "Close analysis", "Tooltip"]& ], 
+        EventHandlerTag[{"MouseClicked" :> (Map[NotebookDelete, 
+             Flatten[
+              
+              CodeInspector`LinterUI`Private`varValue[$CellContext`notebook$$,
+                All, "UIAttachedCells"]]]; Map[NotebookDelete, 
+             Flatten[
+              
+              CodeInspector`LinterUI`Private`varValue[$CellContext`notebook$$,
+                All, "CleanCellBracketMarker"]]]; CurrentValue[
+              EvaluationNotebook[], DockedCells] = 
+            With[{$CellContext`dockedCells = CurrentValue[
+                 EvaluationNotebook[], DockedCells]}, 
+              Pick[$CellContext`dockedCells, 
+               Map[Quiet[
+                  Options[#, CellTags]] =!= {
+                 CellTags -> 
+                  "CodeAnalysisDockedCell"}& , $CellContext`dockedCells]]]; 
+           CodeInspector`LinterUI`Private`applyToVar[Remove, {
+              EvaluationNotebook[], All}]; 
+           CodeInspector`LinterUI`Private`varSet[{$CellContext`notebook$$, 
+              "DockedCellPresentQ"}, False]), Method -> "Preemptive", 
+          PassEventsDown -> Automatic, PassEventsUp -> True}]]}, AspectRatio -> 
+      Full, ImageSize -> {Full, 23}, PlotRange -> {{-1, 1}, {-1, 1}}], 
+     Deinitialization :> 
+     CodeInspector`LinterUI`Private`varSet[{$CellContext`notebook$$, 
+        "DockedCellPresentQ"}, False], DynamicModuleValues :> {}, 
+     Initialization :> ({$CellContext`dockedCellSeverityCountsButton[
+          Pattern[$CellContext`notebook, 
+           Blank[NotebookObject]]] := 
+        With[{$CellContext`formatIcon = 
+           Show[#, ImageSize -> {13, 9}, BaselinePosition -> Scaled[-0.2]]& }, 
+          ActionMenu[
+           Highlighted[
+            Row[{
+              
+              CodeInspector`LinterUI`Private`lintSeverityCountsIconRow[$\
+CellContext`notebook, "exclamSize" -> 12, FontSize -> 14, FontWeight -> 
+               Plain], 
+              Spacer[2], 
+              $CellContext`formatIcon[
+               CodeInspector`LinterUI`Private`iconData["DownChevron"][
+                CodeInspector`LinterUI`Private`colorData["UIDark"]]]}], 
+            ImageSize -> {Automatic, 19}, BaselinePosition -> Baseline, 
+            Background -> Dynamic[
+              CodeInspector`LinterUI`Private`colorData["ButtonBack"]], Frame -> 
+            True, FrameStyle -> Dynamic[
+              If[
+               CurrentValue["MouseOver"], 
+               CodeInspector`LinterUI`Private`colorData["ButtonEdgeHover"], 
+               CodeInspector`LinterUI`Private`colorData["ButtonEdge"]]], 
+            FrameMargins -> {6 {1, 1}, {1, 1}}, 
+            Alignment -> {Center, Baseline}], 
+           Map[$CellContext`dockedCellMenuItem[$CellContext`notebook, #]& , 
+            
+            CodeInspector`LinterUI`Private`varValue[$CellContext`notebook, 
+             All, "Cell"]], Appearance -> 
+           None]], $CellContext`dockedCellMenuItem[
+          Pattern[$CellContext`notebook, 
+           Blank[NotebookObject]], 
+          Pattern[$CellContext`cell, 
+           Blank[CellObject]]] := With[{}, Graphics[{
+             Inset[
+              With[{$CellContext`expressionString = First[
+                  FrontEndExecute[
+                   FrontEnd`ExportPacket[
+                    First[
+                    
+                    CodeInspector`LinterUI`Private`varValue[$CellContext`\
+notebook, $CellContext`cell, "CellContents"]], 
+                    "InputText"]]]}, {$CellContext`noLineBreaks = 
+                StringReplace[$CellContext`expressionString, "\n" -> 
+                  " "]}, {$CellContext`previewString = 
+                StringTake[$CellContext`noLineBreaks, {1, 
+                   UpTo[$CellContext`$previewLength]}]}, 
+               CodeInspector`LinterUI`Private`styleData["FixedWidth"][
+                If[
+                StringLength[$CellContext`expressionString] > \
+$CellContext`$previewLength, StringDrop[$CellContext`previewString, -1] <> 
+                 "\[Ellipsis]", $CellContext`previewString]]], {-1, 0}, {-1, 
+              0}], 
+             Inset[
+              
+              CodeInspector`LinterUI`Private`lintSeverityCountsIconRow[$\
+CellContext`cell], {1, 0}, {1, 0}]}, ImageSize -> {300, 25}, AspectRatio -> 
+            Full, PlotRange -> {{-1, 1}, {-1, 1}}, ImagePadding -> None] :> (
+           SelectionMove[$CellContext`cell, All, Cell]; 
+           With[{$CellContext`nb = ParentNotebook[$CellContext`cell]}, 
+             FrontEndExecute[
+              FrontEnd`FrontEndToken[$CellContext`nb, 
+               "OpenSelectionParents"]]]; 
+           SelectionMove[$CellContext`cell, After, 
+             Cell])], $CellContext`$previewLength = 28, 
+        CodeInspector`LinterUI`Private`applyToVar[
+          Pattern[CodeInspector`LinterUI`Private`function, 
+           Blank[]], {
+           Pattern[CodeInspector`LinterUI`Private`notebook, 
+            Blank[NotebookObject]], All, 
+           Pattern[CodeInspector`LinterUI`Private`name, 
+            Blank[String]]}, 
+          Pattern[CodeInspector`LinterUI`Private`args, 
+           BlankNullSequence[]]] := 
+        Map[Apply[CodeInspector`LinterUI`Private`function, 
+           Join[
+            ToHeldExpression[#], 
+            Hold[CodeInspector`LinterUI`Private`args]]]& , 
+          Names[
+          CodeInspector`LinterUI`Private`varNameString[
+            CodeInspector`LinterUI`Private`notebook] <> "*" <> 
+           CodeInspector`LinterUI`Private`name]], Null, 
+        CodeInspector`LinterUI`Private`applyToVar[
+          Pattern[CodeInspector`LinterUI`Private`function, 
+           Blank[]], {
+           Pattern[CodeInspector`LinterUI`Private`nameArguments, 
+            BlankSequence[]], 
+           Pattern[CodeInspector`LinterUI`Private`name, 
+            Blank[String]]}, 
+          Pattern[CodeInspector`LinterUI`Private`args, 
+           BlankNullSequence[]]] := 
+        Apply[CodeInspector`LinterUI`Private`function, 
+          Join[
+           ToHeldExpression[
+            CodeInspector`LinterUI`Private`varNameString[
+            CodeInspector`LinterUI`Private`nameArguments]], 
+           Hold[CodeInspector`LinterUI`Private`args]]], Null, 
+        CodeInspector`LinterUI`Private`applyToVar[
+          Pattern[CodeInspector`LinterUI`Private`function, 
+           Blank[]], {
+           Pattern[CodeInspector`LinterUI`Private`nameArguments, 
+            BlankSequence[]], All}, 
+          Pattern[CodeInspector`LinterUI`Private`args, 
+           BlankNullSequence[]]] := 
+        Map[Apply[CodeInspector`LinterUI`Private`function, 
+           Join[
+            ToHeldExpression[#], 
+            Hold[CodeInspector`LinterUI`Private`args]]]& , 
+          Names[
+          CodeInspector`LinterUI`Private`varNameString[
+            CodeInspector`LinterUI`Private`nameArguments] <> "*"]], 
+        CodeInspector`LinterUI`Private`varValue[
+          Pattern[CodeInspector`LinterUI`Private`notebook, 
+           Blank[NotebookObject]], All, 
+          Pattern[CodeInspector`LinterUI`Private`name, 
+           Blank[String]]] := Map[Symbol, 
+          Names[
+          CodeInspector`LinterUI`Private`varNameString[
+            CodeInspector`LinterUI`Private`notebook] <> "*" <> 
+           CodeInspector`LinterUI`Private`name]], Null, 
+        CodeInspector`LinterUI`Private`varValue[
+          Pattern[CodeInspector`LinterUI`Private`nameArguments, 
+           BlankSequence[]], 
+          Pattern[CodeInspector`LinterUI`Private`name, 
+           Blank[String]]] := Symbol[
+          CodeInspector`LinterUI`Private`varNameString[
+          CodeInspector`LinterUI`Private`nameArguments, 
+           CodeInspector`LinterUI`Private`name]], Null, 
+        CodeInspector`LinterUI`Private`varValue[
+          Pattern[CodeInspector`LinterUI`Private`nameArguments, 
+           BlankSequence[]], All] := Map[Symbol, 
+          Names[
+          CodeInspector`LinterUI`Private`varNameString[
+            CodeInspector`LinterUI`Private`nameArguments] <> "*"]], 
+        CodeInspector`LinterUI`Private`varSet[{
+           Pattern[CodeInspector`LinterUI`Private`nameArguments, 
+            BlankSequence[]]}, 
+          Pattern[CodeInspector`LinterUI`Private`value, 
+           Blank[]]] := Apply[Set, 
+          Append[
+           ToHeldExpression[
+            CodeInspector`LinterUI`Private`varNameString[
+            CodeInspector`LinterUI`Private`nameArguments]], 
+           CodeInspector`LinterUI`Private`value]], 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`notebook, 
+           Blank[NotebookObject]]] := 
+        "CodeInspector`LinterUI`Private`Vars`" <> "$$" <> 
+         With[{CodeInspector`LinterUI`Private`nbID = 
+            Last[CodeInspector`LinterUI`Private`notebook]}, 
+           If[
+            StringQ[CodeInspector`LinterUI`Private`nbID], 
+            StringReplace[CodeInspector`LinterUI`Private`nbID, "-" -> "$"], 
+            ToString[CodeInspector`LinterUI`Private`nbID]]] <> "$$", Null, 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`cell, 
+           Blank[CellObject]]] := CodeInspector`LinterUI`Private`varNameString[
+           Replace[
+            ParentNotebook[CodeInspector`LinterUI`Private`cell], $Failed -> 
+            EvaluationNotebook[]]] <> 
+         With[{CodeInspector`LinterUI`Private`cellID = 
+            First[CodeInspector`LinterUI`Private`cell]}, 
+           If[
+            StringQ[CodeInspector`LinterUI`Private`cellID], 
+            StringReplace[CodeInspector`LinterUI`Private`cellID, "-" -> "$"], 
+            
+            ToString[CodeInspector`LinterUI`Private`cellID]]] <> "$$", Null, 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`notebook, 
+           Blank[NotebookObject]], 
+          Pattern[CodeInspector`LinterUI`Private`cell, 
+           Blank[CellObject]]] := 
+        CodeInspector`LinterUI`Private`varNameString[
+          CodeInspector`LinterUI`Private`notebook] <> 
+         With[{CodeInspector`LinterUI`Private`cellID = 
+            First[CodeInspector`LinterUI`Private`cell]}, 
+           If[
+            StringQ[CodeInspector`LinterUI`Private`cellID], 
+            StringReplace[CodeInspector`LinterUI`Private`cellID, "-" -> "$"], 
+            
+            ToString[CodeInspector`LinterUI`Private`cellID]]] <> "$$", Null, 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`notebook, 
+           Blank[NotebookObject]], 
+          Pattern[CodeInspector`LinterUI`Private`name, 
+           Blank[String]]] := 
+        CodeInspector`LinterUI`Private`varNameString[
+          CodeInspector`LinterUI`Private`notebook] <> 
+         CodeInspector`LinterUI`Private`name, Null, 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`cell, 
+           Blank[CellObject]], 
+          Pattern[CodeInspector`LinterUI`Private`name, 
+           Blank[String]]] := 
+        CodeInspector`LinterUI`Private`varNameString[
+          CodeInspector`LinterUI`Private`cell] <> 
+         CodeInspector`LinterUI`Private`name, Null, 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`notebook, 
+           Blank[NotebookObject]], 
+          Pattern[CodeInspector`LinterUI`Private`cell, 
+           Blank[CellObject]], 
+          Pattern[CodeInspector`LinterUI`Private`name, 
+           Blank[String]]] := 
+        CodeInspector`LinterUI`Private`varNameString[
+          CodeInspector`LinterUI`Private`notebook, 
+           CodeInspector`LinterUI`Private`cell] <> 
+         CodeInspector`LinterUI`Private`name, Null, 
+        CodeInspector`LinterUI`Private`varNameString[
+          Pattern[CodeInspector`LinterUI`Private`nameArguments, 
+           BlankSequence[]], 
+          Pattern[CodeInspector`LinterUI`Private`lint, 
+           Blank[CodeInspector`InspectionObject]], 
+          Pattern[CodeInspector`LinterUI`Private`name, 
+           Blank[String]]] := 
+        CodeInspector`LinterUI`Private`varNameString[
+          CodeInspector`LinterUI`Private`nameArguments] <> Apply[Sequence, 
+           Riffle[
+            Map[StringDelete[
+              ToString[#], 
+              Alternatives["[", "]", "{", "}", ",", " "]]& , 
+             CodeInspector`LinterUI`Private`extractFirstList[
+              Last[CodeInspector`LinterUI`Private`lint][CodeParser`Source]]], 
+            "$"]] <> "$$" <> CodeInspector`LinterUI`Private`name, 
+        CodeInspector`LinterUI`Private`extractFirstList[
+          Pattern[CodeInspector`LinterUI`Private`expr, 
+           Blank[]]] := FirstCase[CodeInspector`LinterUI`Private`expr, 
+          Blank[List], {}, {0, Infinity}], 
+        CodeInspector`LinterUI`Private`styleData = <|
+         "SectionHeader" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["UIDark"], FontFamily -> 
+            "Source Sans Pro", FontWeight -> Plain, FontSize -> 13]& ), 
+          "RaftLabel" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["RaftLabel"], FontFamily -> 
+            "Source Sans Pro", FontWeight -> Plain, FontSize -> 13]& ), 
+          "RaftMenuItem" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["RaftMenuItem"], 
+            FontFamily -> "Source Sans Pro", FontWeight -> Plain, FontSize -> 
+            13]& ), "RaftMenuSectionHeading" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["RaftMenuSectionHeader"],
+             FontFamily -> "Source Sans Pro", FontWeight -> Plain, FontSize -> 
+            13]& ), "Button" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["ButtonText"], 
+            FontFamily -> "Source Sans Pro", FontWeight -> Plain, FontSize -> 
+            14]& ), "ApplyButton" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["ApplyButtonText"], 
+            FontFamily -> "Source Sans Pro", FontWeight -> Plain, FontSize -> 
+            12]& ), "FooterText" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["UIDark"], FontFamily -> 
+            "Source Sans Pro", FontWeight -> Plain, FontSize -> 12]& ), 
+          "CellBracketButton" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`colorData["CellBracketButtonText"],
+             FontFamily -> "Source Sans Pro", FontWeight -> "SemiBold", 
+            FontSize -> 10]& ), "FixedWidth" -> (Style[#, 
+            SlotSequence[2], FontColor -> Automatic, FontFamily -> 
+            "Source Code Pro", FontWeight -> "SemiBold", FontSize -> 12]& ), 
+          "TogglerIndicator" -> (Style[#, 
+            SlotSequence[2], FontFamily -> "Source Code Pro", FontWeight -> 
+            "SemiBold", FontSize -> 12]& ), "TogglerTagText" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`lightDarkSwitched[
+              GrayLevel[0.2], 
+              GrayLevel[0.96221]], FontFamily -> "Source Sans Pro", 
+            FontWeight -> Plain, FontSize -> 12]& ), 
+          "TogglerPaletteHeadings" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`lightDarkSwitched[
+              GrayLevel[0.4], 
+              GrayLevel[0.86066]], FontFamily -> "Source Sans Pro", 
+            FontWeight -> Plain, FontSize -> 13]& ), 
+          "TogglerPaletteSectionHeadings" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`lightDarkSwitched[
+              GrayLevel[0.5], 
+              GrayLevel[0.79182]], FontFamily -> "Source Sans Pro", 
+            FontWeight -> "SemiBold", FontSize -> 12]& ), 
+          "TogglerPaletteSectionHeadingsAlt" -> (Style[#, 
+            SlotSequence[2], FontColor -> 
+            CodeInspector`LinterUI`Private`lightDarkSwitched[
+              GrayLevel[0.45], 
+              GrayLevel[0.82773]], FontFamily -> "Source Sans Pro", 
+            FontWeight -> "SemiBold", FontSize -> 12]& )|>, 
+        CodeInspector`LinterUI`Private`colorData := <|
+         "UIBack" :> CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.97], 
+            GrayLevel[0.23251]], "UIBackTransparent" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.97, 0.8], 
+            GrayLevel[0.23251, 0.8]], "UIEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.85], 
+            GrayLevel[0.43665]], "CloseButton" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.6], 
+            GrayLevel[0.]], "CodeBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.99, 1, 1], 
+            RGBColor[0.25888, 0.25888, 0.25888]], "UIDark" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.4], 
+            GrayLevel[0.86066]], "WarningText" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.89, 0.14, 0.05], 
+            RGBColor[1, 0.44722, 0.36822]], "PopupEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.75], 
+            GrayLevel[0.56142]], "PopupBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.97], 
+            GrayLevel[0.23251]], "Delimiter" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.85], 
+            GrayLevel[0.43665]], "CellBracketButtonText" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.25], 
+            GrayLevel[0.94437]], "CellBracketButtonBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.95], 
+            GrayLevel[0.18669]], "CellBracketButtonHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.98], 
+            GrayLevel[0.21418]], "CellBracketButtonEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.9], 
+            GrayLevel[0.40341]], "ButtonBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[1], 
+            GrayLevel[0.26011]], "ButtonBackHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[1], 
+            GrayLevel[0.26011]], "ButtonBackMouseDown" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            Hue[0.55, 0.33, 1], 
+            Hue[0.56534, 0.47635, 0.17909]], "ButtonBackInactive" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[1], 
+            GrayLevel[0.26011]], "ButtonEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.8], 
+            GrayLevel[0.50228]], "ButtonEdgeHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            Hue[0.55, 0.82, 0.87], 
+            Hue[0.55203, 0.72787, 0.93371]], "ButtonEdgeInactive" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.85], 
+            GrayLevel[0.43665]], "ButtonText" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.2], 
+            GrayLevel[0.96221]], "ButtonTextHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.2], 
+            GrayLevel[0.96221]], "ButtonTextInactive" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.7], 
+            GrayLevel[0.61536]], "ApplyButtonText" :> GrayLevel[1], 
+          "ApplyButtonBack" :> RGBColor[0.24706, 0.66667, 0.30196], 
+          "ApplyButtonBackHover" :> RGBColor[0.26667, 0.72549, 0.32941], 
+          "ApplyButtonEdge" :> RGBColor[0.26667, 0.73333, 0.32941], 
+          "HashButtonBack" :> CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[1], 
+            GrayLevel[0.26011]], "HashButtonBackHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            Hue[0.1, 0.26, 1], 
+            Hue[0.14513, 0.50835, 0.19535]], "HashButtonEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.95294, 0.79, 0.37], 
+            RGBColor[0.56232, 0.49634, 0.24945]], "RaftBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.96, 0.97, 0.97], 
+            RGBColor[0.22082, 0.23413, 0.23418]], "RaftMenuBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[1], 
+            GrayLevel[0.26011]], "RaftItemHighlight" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.96, 0.97, 0.97], 
+            RGBColor[0.22082, 0.23413, 0.23418]], "RaftBackHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.99, 1, 1], 
+            RGBColor[0.25888, 0.25888, 0.25888]], "RaftBackOpen" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.94, 0.95, 0.96], 
+            RGBColor[0.20019, 0.21403, 0.23897]], "RaftFrame" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.75686, 0.82745, 0.88235], 
+            RGBColor[0.42037, 0.4924, 0.56009]], "RaftLabel" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.2], 
+            GrayLevel[0.96221]], "RaftMenuItem" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.2], 
+            GrayLevel[0.96221]], "Tag" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.3], 
+            GrayLevel[0.91765]], "RaftMenuSectionHeader" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.4], 
+            GrayLevel[0.86066]], "RaftDelimiter" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.9], 
+            GrayLevel[0.36222]], "CodeHighlight" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[1, 0.67, 0.73]], "TogglerEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.975], 
+            GrayLevel[0.22123]], "TogglerEdgeHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            Hue[0.55, 0.82, 0.87], 
+            Hue[0.55203, 0.72787, 0.93371]], "TogglerBack" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.975], 
+            GrayLevel[0.23711]], "TogglerBackHover" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[1], 
+            GrayLevel[0.26011]], "TogglerPodEdge" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.9], 
+            GrayLevel[0.36222]], "TogglerDelim" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.8], 
+            GrayLevel[0.50228]], "TogglerText" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.2], 
+            GrayLevel[0.96221]], "TogglerCross" :> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            GrayLevel[0.8], 
+            GrayLevel[0.50228]], 3 -> RGBColor[0.94, 0.64, 0], "Formatting" -> 
+          RGBColor[0.94, 0.64, 0], "Remark" -> RGBColor[0.94, 0.64, 0], 
+          "ImplicitTimes" -> RGBColor[0.94, 0.64, 0], "Scoping" -> 
+          RGBColor[0.94, 0.64, 0], "3Subtle" -> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[0.94, 0.64, 0, 0.2], 
+            RGBColor[0.94, 0.64, 0, 0.6]], 2 -> RGBColor[1, 0.45, 0], 
+          "Warning" -> RGBColor[1, 0.45, 0], "2Subtle" -> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[1, 0.45, 0, 0.2], 
+            RGBColor[1, 0.45, 0, 0.6]], 1 -> 
+          RGBColor[0.82745, 0.00392, 0.00392], "Error" -> 
+          RGBColor[0.82745, 0.00392, 0.00392], "Fatal" -> 
+          RGBColor[0.82745, 0.00392, 0.00392], "1Subtle" -> 
+          CodeInspector`LinterUI`Private`lightDarkSwitched[
+            RGBColor[1, 0.5, 0.5, 0.2], 
+            RGBColor[0.82745, 0.00392, 0.00392, 0.6]]|>, 
+        CodeInspector`LinterUI`Private`lightDarkSwitched[
+          Pattern[CodeInspector`LinterUI`Private`args, 
+           BlankSequence[]]] := Condition[
+          LightDarkSwitched[CodeInspector`LinterUI`Private`args], 
+          BoxForm`sufficientVersionQ[14.3]], Null, 
+        CodeInspector`LinterUI`Private`lightDarkSwitched[
+          Pattern[CodeInspector`LinterUI`Private`light, 
+           Blank[]], 
+          BlankNullSequence[]] := 
+        CodeInspector`LinterUI`Private`light}; $CellContext`notebook$$ = 
+       EvaluationNotebook[]), UnsavedVariables :> {$CellContext`notebook$$}]],
+    CellFrame -> {{0, 0}, {1, 1}}, CellFrameMargins -> {{0, 0}, {0, 0}}, 
+   CellFrameColor -> Dynamic[
+     FEPrivate`If[
+      FEPrivate`SameQ[
+       FrontEnd`AbsoluteCurrentValue[
+        FrontEnd`EvaluationNotebook[], "LightDark"], "Dark"], 
+      GrayLevel[0.43665], 
+      GrayLevel[0.85]]], Background -> Dynamic[
+     FEPrivate`If[
+      FEPrivate`SameQ[
+       FrontEnd`AbsoluteCurrentValue[
+        FrontEnd`EvaluationNotebook[], "LightDark"], "Dark"], 
+      GrayLevel[0.23251], 
+      GrayLevel[0.97]]], CellTags -> "CodeAnalysisDockedCell", ExpressionUUID -> 
+   "609e149e-8bea-be47-83c4-561ce835647d"]},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"babaed12-c429-4a9f-a3e1-a2c5094b955b"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 3927, 116, 376, "Input",ExpressionUUID->"d3081fb9-0bfc-4e7c-b91b-f37d9c2ef314"],
+Cell[4506, 140, 493, 12, 42, "Message",ExpressionUUID->"f751441c-931b-4f89-a604-a35096c84c08"],
+Cell[5002, 154, 991, 18, 59, "Message",ExpressionUUID->"9bcbd962-2b14-42c9-adf3-810dfc48ae00"],
+Cell[5996, 174, 492, 12, 42, "Message",ExpressionUUID->"c301713e-60c4-4df7-bfbd-0baf5213b69b"],
+Cell[6491, 188, 989, 18, 59, "Message",ExpressionUUID->"0478b28a-8331-4e6c-93cd-e713395deddf"],
+Cell[7483, 208, 60116, 1048, 406, "Output",ExpressionUUID->"06855fae-34b5-4a02-8289-0a50c58e3e52"]
+}, Open  ]]
+}
+]
+*)
+
