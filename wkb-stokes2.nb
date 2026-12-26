@@ -1,0 +1,165 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      5960,        157]
+NotebookOptionsPosition[      5519,        142]
+NotebookOutlinePosition[      5911,        158]
+CellTagsIndexPosition[      5868,        155]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ClearAll", "[", "traceStokesRays", "]"}], ";"}]], "Input",
+ CellChangeTimes->{{4.007311492323032*^9, 4.007311512169392*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"0902862b-3b89-434a-92a1-a4544425c0d2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Trace", " ", "Stokes", " ", "curves", " ", "in", " ", "z"}], "-", 
+     RowBox[{"plane", " ", "using", " ", 
+      RowBox[{"dz", "/", "ds"}]}]}], "=", 
+    RowBox[{"exp", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"i", " ", "alpha"}], ")"}], "/", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"Q", 
+        RowBox[{"(", "z", ")"}]}], "]"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"traceStokesRays", "[", 
+      RowBox[{"QExpr_", ",", "z0_", ",", "angles_", ",", 
+       RowBox[{"sMax_", ":", "3.0"}], ",", 
+       RowBox[{"eps0_", ":", 
+        RowBox[{"10", "^", 
+         RowBox[{"-", "3"}]}]}]}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"qFn", ",", "rays"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"qFn", "=", 
+         RowBox[{"Function", "[", 
+          RowBox[{
+           RowBox[{"{", "z", "}"}], ",", 
+           RowBox[{"Evaluate", "[", 
+            RowBox[{"QExpr", "/.", " ", 
+             RowBox[{"Complex", "->", "Identity"}]}], "]"}]}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"rays", "=", 
+         RowBox[{"Flatten", "[", 
+          RowBox[{
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{"Module", "[", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{"zInit", ",", "sol", ",", "curve"}], "}"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{
+                 "Small", " ", "step", " ", "off", " ", "turning", " ", 
+                  "point"}], ";", 
+                 RowBox[{"adjust", " ", 
+                  RowBox[{"sign", "/", "angle"}], " ", "to", " ", "match", " ",
+                   "your", " ", "convention"}]}], "*)"}], 
+               RowBox[{
+                RowBox[{"zInit", "=", 
+                 RowBox[{"z0", "+", 
+                  RowBox[{"eps0", " ", 
+                   RowBox[{"Exp", "[", 
+                    RowBox[{"I", " ", "ang"}], "]"}]}]}]}], ";", 
+                "\[IndentingNewLine]", 
+                RowBox[{"sol", "=", 
+                 RowBox[{"NDSolveValue", "[", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"z", "'"}], "[", "s", "]"}], "==", 
+                    RowBox[{
+                    RowBox[{"Exp", "[", 
+                    RowBox[{"I", " ", 
+                    RowBox[{"Pi", "/", "2"}]}], "]"}], "/", 
+                    RowBox[{"Sqrt", "[", 
+                    RowBox[{"QExpr", "/.", " ", 
+                    RowBox[{"z", "->", 
+                    RowBox[{"z", "[", "s", "]"}]}]}], "]"}]}]}], ",", 
+                    RowBox[{
+                    RowBox[{"z", "[", "0", "]"}], "==", "zInit"}], ",", 
+                    RowBox[{"WhenEvent", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"Abs", "[", 
+                    RowBox[{"z", "[", "s", "]"}], "]"}], ">", "10"}], 
+                    ",", "\"\<StopIntegration\>\""}], "]"}]}], "}"}], ",", 
+                   "z", ",", 
+                   RowBox[{"{", 
+                    RowBox[{"s", ",", "0", ",", "sMax"}], "}"}], ",", 
+                   RowBox[{"Method", "->", "\"\<StiffnessSwitching\>\""}]}], 
+                  "]"}]}], ";", "\[IndentingNewLine]", 
+                RowBox[{"curve", "=", 
+                 RowBox[{"Table", "[", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"Re", "[", 
+                    RowBox[{"sol", "[", "s", "]"}], "]"}], ",", 
+                    RowBox[{"Im", "[", 
+                    RowBox[{"sol", "[", "s", "]"}], "]"}]}], "}"}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"s", ",", "0", ",", 
+                    RowBox[{"First", "@", 
+                    RowBox[{
+                    RowBox[{"sol", "[", "\"\<Domain\>\"", "]"}], "[", 
+                    RowBox[{"[", 
+                    RowBox[{"1", ",", "2"}], "]"}], "]"}]}], ",", 
+                    RowBox[{"sMax", "/", "200"}]}], "}"}]}], "]"}]}], ";", 
+                "\[IndentingNewLine]", 
+                RowBox[{"Line", "[", "curve", "]"}]}]}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"ang", ",", "angles"}], "}"}]}], "]"}], ",", "1"}], 
+          "]"}]}], ";", "\[IndentingNewLine]", "rays"}]}], "]"}]}], ";"}], 
+   "\n"}]}]], "Input",
+ CellChangeTimes->{{4.007311492323032*^9, 4.007311512169392*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"03050e95-63d4-4e18-9924-378e0a0f25c2"]
+},
+WindowSize->{808, 749},
+WindowMargins->{{20, Automatic}, {Automatic, 44}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"9eedcc1a-811f-492c-9aa4-fc6f5e0115db"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 237, 4, 29, "Input",ExpressionUUID->"0902862b-3b89-434a-92a1-a4544425c0d2"],
+Cell[794, 26, 4721, 114, 274, "Input",ExpressionUUID->"03050e95-63d4-4e18-9924-378e0a0f25c2"]
+}
+]
+*)
+

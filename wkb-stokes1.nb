@@ -1,0 +1,608 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     23322,        598]
+NotebookOptionsPosition[     22184,        574]
+NotebookOutlinePosition[     22576,        590]
+CellTagsIndexPosition[     22533,        587]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{"Q", ",", "tps", ",", "phi", ",", "plotStokesContour"}], "]"}], 
+  ";"}]], "Input",
+ CellChangeTimes->{{4.0073112917197227`*^9, 4.007311299972664*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"40b0339a-d55e-4c97-be3d-b70843339be5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"x", ":=", "1.4"}], ";", 
+  RowBox[{"y", "=", "1.3"}], ";"}]], "Input",
+ CellChangeTimes->{{4.007311355272893*^9, 4.007311364603662*^9}, {
+  4.007311419757112*^9, 4.007311425785715*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"06972551-8339-4d13-a3e4-d4f083de62d1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Example", ":", 
+    RowBox[{"Airy", "-", 
+     RowBox[{"like", "/", "double"}], "-", "turning", "-", 
+     RowBox[{"point", " ", "potential"}]}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"Q", "[", "z_", "]"}], ":=", 
+     RowBox[{
+      RowBox[{"z", "^", "2"}], "-", "1"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"tps", "=", 
+     RowBox[{"z", "/.", " ", 
+      RowBox[{"NSolve", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Q", "[", "z", "]"}], "==", "0"}], ",", "z"}], "]"}]}]}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.0073112917197227`*^9, 4.0073113031444683`*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"91b0bfe4-e374-4686-95fc-20d2e033ecab"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Path", " ", "integral", " ", "from", " ", "a", " ", "turning", " ", 
+     "point", " ", "to", " ", "z"}], "=", 
+    RowBox[{"x", "+", 
+     RowBox[{"I", " ", "y"}]}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"phi", "[", 
+     RowBox[{
+      RowBox[{"z0_", "?", "NumericQ"}], ",", 
+      RowBox[{"z_", "?", "NumericQ"}]}], "]"}], ":=", 
+    RowBox[{"NIntegrate", "[", 
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"Q", "[", "t", "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"t", ",", "z0", ",", "z"}], "}"}], ",", 
+      RowBox[{"Method", "->", "\"\<Trapezoidal\>\""}], ",", 
+      RowBox[{"WorkingPrecision", "->", "12"}]}], "]"}]}], ";"}]}]], "Input",
+ CellChangeTimes->{{4.0073112917197227`*^9, 4.007311305939695*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"79b49423-553f-4fb3-b181-c0e89fe61209"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"plotStokesContour", "[", 
+    RowBox[{"range_", ":", "2.5"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "imFuncs", ",", "reFuncs", ",", "pStokes", ",", "pAnti", ",", "pPts"}], 
+      "}"}], ",", 
+     RowBox[{
+      RowBox[{"imFuncs", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"With", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"z0", "=", "tp"}], "}"}], ",", 
+           RowBox[{"Compile", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"x", ",", "y"}], "}"}], ",", 
+             RowBox[{"Im", "[", 
+              RowBox[{"phi", "[", 
+               RowBox[{"z0", ",", 
+                RowBox[{"x", "+", 
+                 RowBox[{"I", " ", "y"}]}]}], "]"}], "]"}]}], "]"}]}], "]"}], 
+         ",", 
+         RowBox[{"{", 
+          RowBox[{"tp", ",", "tps"}], "}"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"reFuncs", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"With", "[", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"z0", "=", "tp"}], "}"}], ",", 
+           RowBox[{"Compile", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"x", ",", "y"}], "}"}], ",", 
+             RowBox[{"Re", "[", 
+              RowBox[{"phi", "[", 
+               RowBox[{"z0", ",", 
+                RowBox[{"x", "+", 
+                 RowBox[{"I", " ", "y"}]}]}], "]"}], "]"}]}], "]"}]}], "]"}], 
+         ",", 
+         RowBox[{"{", 
+          RowBox[{"tp", ",", "tps"}], "}"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"pStokes", "=", 
+       RowBox[{"ContourPlot", "[", 
+        RowBox[{
+         RowBox[{"Evaluate", "@", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"f", "[", 
+              RowBox[{"x", ",", "y"}], "]"}], "==", "0"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"f", ",", "imFuncs"}], "}"}]}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"x", ",", 
+           RowBox[{"-", "range"}], ",", "range"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"y", ",", 
+           RowBox[{"-", "range"}], ",", "range"}], "}"}], ",", 
+         RowBox[{"ContourStyle", "->", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+         RowBox[{"PlotPoints", "->", "50"}], ",", 
+         RowBox[{"MaxRecursion", "->", "2"}], ",", 
+         RowBox[{"PerformanceGoal", "->", "\"\<Quality\>\""}]}], "]"}]}], ";",
+       "\[IndentingNewLine]", 
+      RowBox[{"pAnti", "=", 
+       RowBox[{"ContourPlot", "[", 
+        RowBox[{
+         RowBox[{"Evaluate", "@", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"f", "[", 
+              RowBox[{"x", ",", "y"}], "]"}], "==", "0"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"f", ",", "reFuncs"}], "}"}]}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"x", ",", 
+           RowBox[{"-", "range"}], ",", "range"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"y", ",", 
+           RowBox[{"-", "range"}], ",", "range"}], "}"}], ",", 
+         RowBox[{"ContourStyle", "->", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Dashed", ",", "Gray"}], "]"}]}], ",", 
+         RowBox[{"PlotPoints", "->", "40"}], ",", 
+         RowBox[{"MaxRecursion", "->", "1"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"pPts", "=", 
+       RowBox[{"Graphics", "[", 
+        RowBox[{"{", 
+         RowBox[{"Red", ",", 
+          RowBox[{"PointSize", "[", "0.025", "]"}], ",", 
+          RowBox[{"Point", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"Re", "[", "#", "]"}], ",", 
+               RowBox[{"Im", "[", "#", "]"}]}], "}"}], "&"}], "/@", "tps"}], "]"}
+           ]}], "}"}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Show", "[", 
+       RowBox[{"pAnti", ",", "pStokes", ",", "pPts", ",", 
+        RowBox[{"FrameLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<Re(z)\>\"", ",", "\"\<Im(z)\>\""}], "}"}]}], ",", 
+        RowBox[{
+        "PlotLabel", 
+         "->", "\"\<Stokes (blue) & Anti-Stokes (dashed) contours\>\""}], ",", 
+        RowBox[{"AspectRatio", "->", "1"}]}], "]"}]}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellChangeTimes->{{4.0073112917197227`*^9, 4.007311311411913*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"2d693f2a-bbd2-49bb-bebf-1d7ac754a9c7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"plotStokesContour", "[", "2.5", "]"}], "\n"}]], "Input",
+ CellChangeTimes->{{4.0073112917197227`*^9, 4.007311311411913*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"1d7f50e5-88dc-4f46-8eac-e1a63884b329"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "ncvi", 
+   "\"NIntegrate failed to converge to prescribed accuracy after \
+\\!\\(\\*RowBox[{\\\"9\\\"}]\\) iterated refinements in \
+\\!\\(\\*RowBox[{\\\"t\\\"}]\\) in the region \\!\\(\\*RowBox[{\\\"{\\\", \
+RowBox[{\\\"{\\\", RowBox[{RowBox[{\\\"-\\\", \\\"1.`12.\\\"}], \\\",\\\", \
+RowBox[{\\\"1.4`12.\\\", \\\"+\\\", RowBox[{\\\"1.3`12.\\\", \\\" \\\", \\\"\
+\[ImaginaryI]\\\"}]}]}], \\\"}\\\"}], \\\"}\\\"}]\\). NIntegrate obtained \\!\
+\\(\\*RowBox[{\\\"0.348908857194`12.\\\", \\\"+\\\", \
+RowBox[{\\\"1.42892056643`12.\\\", \\\" \\\", \\\"\[ImaginaryI]\\\"}]}]\\) \
+and \\!\\(\\*RowBox[{\\\"0.000748837492176`12.\\\"}]\\) for the integral and \
+error estimates.\"", 2, 14, 3, 30038251971075055495, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{
+  4.007311319012445*^9, {4.007311404635096*^9, 4.0073114304702587`*^9}},
+ CellLabel->
+  "During evaluation of \
+In[14]:=",ExpressionUUID->"a7437125-a725-403f-b40f-e6f3ac47e073"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "ncvi", 
+   "\"NIntegrate failed to converge to prescribed accuracy after \
+\\!\\(\\*RowBox[{\\\"9\\\"}]\\) iterated refinements in \
+\\!\\(\\*RowBox[{\\\"t\\\"}]\\) in the region \\!\\(\\*RowBox[{\\\"{\\\", \
+RowBox[{\\\"{\\\", RowBox[{RowBox[{\\\"-\\\", \\\"1.`12.\\\"}], \\\",\\\", \
+RowBox[{\\\"1.4`12.\\\", \\\"+\\\", RowBox[{\\\"1.3`12.\\\", \\\" \\\", \\\"\
+\[ImaginaryI]\\\"}]}]}], \\\"}\\\"}], \\\"}\\\"}]\\). NIntegrate obtained \\!\
+\\(\\*RowBox[{\\\"0.348908857194`12.\\\", \\\"+\\\", \
+RowBox[{\\\"1.42892056643`12.\\\", \\\" \\\", \\\"\[ImaginaryI]\\\"}]}]\\) \
+and \\!\\(\\*RowBox[{\\\"0.000748837492176`12.\\\"}]\\) for the integral and \
+error estimates.\"", 2, 14, 4, 30038251971075055495, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{
+  4.007311319012445*^9, {4.007311404635096*^9, 4.0073114305331507`*^9}},
+ CellLabel->
+  "During evaluation of \
+In[14]:=",ExpressionUUID->"1030b6e2-4450-41a6-bd31-1a4f5a66a4a8"],
+
+Cell[BoxData[
+ GraphicsBox[{{{{}, {}}, {{{InsetBox[
+        GraphicsBox[{{}, {}},
+         AspectRatio->1.,
+         Axes->False,
+         AxesLabel->{None, None},
+         AxesOrigin->{0., 0.},
+         DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+         DisplayFunction->Identity,
+         Frame->False,
+         FrameLabel->{{None, None}, {None, None}},
+         FrameTicks->{{
+            Charting`TicksFunction[
+            "InteriorEnd", {
+             "TickSide" -> "Outside", "LabelSide" -> "Outside"}], 
+            Automatic}, {None, Automatic}},
+         GridLines->{None, None},
+         GridLinesStyle->Directive[
+           GrayLevel[0.5, 0.4]],
+         ImagePadding->None,
+         ImageSize->{360., 360.},
+         Method->{
+          "DefaultBoundaryStyle" -> Automatic, 
+           "DefaultGraphicsInteraction" -> {
+            "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+             "Effects" -> {
+              "Highlight" -> {"ratio" -> 2}, 
+               "HighlightPoint" -> {"ratio" -> 2}, 
+               "Droplines" -> {
+                "freeformCursorMode" -> True, 
+                 "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+           "GridLinesInFront" -> True},
+         PlotInteractivity:>True,
+         PlotLabel->None,
+         PlotRange->{{-2.6041666666666665`, 
+          2.6041666666666665`}, {-2.6041666666666665`, 2.6041666666666665`}},
+         PlotRangeClipping->True,
+         PlotRangePadding->None,
+         Ticks->{Automatic, Automatic}], Offset[{0, 5}, {0., 1.}], {
+        Left, Bottom}, {1., 1.}], 
+       {Opacity[0], 
+        TagBox[PointBox[{Offset[{0, 5}, {0., 1.}], Offset[{0, 5}, {1., 2.}]}],
+         
+         Annotation[#, "WRI-GraphicsAlign-PlaceHolder"]& ]}}, {
+       AxisBox[LineBox[{
+         Offset[{0, 5}, {0., 1.}], 
+          Offset[{0, 5}, {0., 2.}]}], {-2.6041666666666665`, 
+        2.6041666666666665`},
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickLabels->Automatic,
+        TickLengths->Scaled[0.005],
+        TickPositions->{{{-4, -2, 0, 2, 4}}, None},
+        TicksStyle->{}], 
+       AxisBox[LineBox[{Offset[{0, 5}, {0., 1.}], Offset[{0, 5}, {1., 1.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None], 
+       AxisBox[LineBox[{Offset[{0, 5}, {0., 2.}], Offset[{0, 5}, {1., 2.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None], 
+       AxisBox[LineBox[{Offset[{0, 5}, {1., 1.}], Offset[{0, 5}, {1., 2.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None]}}, {{InsetBox[
+        GraphicsBox[{{}, {}},
+         AspectRatio->1.,
+         Axes->False,
+         AxesLabel->{None, None},
+         AxesOrigin->{0., 0.},
+         DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+         DisplayFunction->Identity,
+         Frame->False,
+         FrameLabel->{{None, None}, {None, None}},
+         FrameTicks->{{
+            Charting`TicksFunction[
+            "InteriorBegin", {
+             "TickSide" -> "Outside", "LabelSide" -> "Outside"}], Automatic}, {
+            Charting`TicksFunction[
+             UpTo[6], {"TickSide" -> "Outside", "LabelSide" -> "Outside"}], 
+            None}},
+         GridLines->{None, None},
+         GridLinesStyle->Directive[
+           GrayLevel[0.5, 0.4]],
+         ImagePadding->None,
+         ImageSize->{360., 360.},
+         Method->{
+          "DefaultBoundaryStyle" -> Automatic, 
+           "DefaultGraphicsInteraction" -> {
+            "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+             "Effects" -> {
+              "Highlight" -> {"ratio" -> 2}, 
+               "HighlightPoint" -> {"ratio" -> 2}, 
+               "Droplines" -> {
+                "freeformCursorMode" -> True, 
+                 "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+           "GridLinesInFront" -> True},
+         PlotInteractivity:>True,
+         PlotLabel->None,
+         PlotRange->{{-2.6041666666666665`, 
+          2.6041666666666665`}, {-2.6041666666666665`, 2.6041666666666665`}},
+         PlotRangeClipping->True,
+         PlotRangePadding->None,
+         Ticks->{Automatic, Automatic}], {0., 0.}, {
+        Left, Bottom}, {1., 1.}], 
+       {Opacity[0], 
+        TagBox[PointBox[{{0., 0.}, {1., 1.}}],
+         Annotation[#, "WRI-GraphicsAlign-PlaceHolder"]& ]}}, {
+       AxisBox[LineBox[{
+         Offset[{0, 0}, {0., 0.}], 
+          Offset[{0, 0}, {0., 1.}]}], {-2.6041666666666665`, 
+        2.6041666666666665`},
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickLabels->Automatic,
+        TickLengths->Scaled[0.005],
+        TickPositions->{{{-4, -2, 0, 2, 4}}, None},
+        TicksStyle->{}], 
+       AxisBox[LineBox[{
+         Offset[{0, 0}, {0., 0.}], 
+          Offset[{0, 0}, {1., 0.}]}], {-2.6041666666666665`, 
+        2.6041666666666665`},
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickLabels->Automatic,
+        TickLengths->Scaled[0.005],
+        TickPositions->{{{-4, -2, 0, 2, 4}}, None},
+        TicksStyle->{}], 
+       AxisBox[LineBox[{Offset[{0, 0}, {0., 1.}], Offset[{0, 0}, {1., 1.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None], 
+       AxisBox[LineBox[{Offset[{0, 0}, {1., 0.}], Offset[{0, 0}, {1., 1.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None]}}}, {
+     TagBox[{},
+      Deploy,
+      DefaultBaseStyle->"Deploy"], 
+     TagBox[{},
+      Deploy,
+      DefaultBaseStyle->"Deploy"]}}, {{{}, {}}, {{{InsetBox[
+        GraphicsBox[{{}, {}},
+         AspectRatio->1.,
+         Axes->False,
+         AxesLabel->{None, None},
+         AxesOrigin->{0., 0.},
+         DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+         DisplayFunction->Identity,
+         Frame->False,
+         FrameLabel->{{None, None}, {None, None}},
+         FrameTicks->{{
+            Charting`TicksFunction[
+            "InteriorEnd", {
+             "TickSide" -> "Outside", "LabelSide" -> "Outside"}], 
+            Automatic}, {None, Automatic}},
+         GridLines->{None, None},
+         GridLinesStyle->Directive[
+           GrayLevel[0.5, 0.4]],
+         ImagePadding->None,
+         ImageSize->{360., 360.},
+         Method->{
+          "DefaultBoundaryStyle" -> Automatic, 
+           "DefaultGraphicsInteraction" -> {
+            "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+             "Effects" -> {
+              "Highlight" -> {"ratio" -> 2}, 
+               "HighlightPoint" -> {"ratio" -> 2}, 
+               "Droplines" -> {
+                "freeformCursorMode" -> True, 
+                 "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+           "GridLinesInFront" -> True},
+         PlotInteractivity:>True,
+         PlotLabel->None,
+         PlotRange->{{-2.6041666666666665`, 
+          2.6041666666666665`}, {-2.6041666666666665`, 2.6041666666666665`}},
+         PlotRangeClipping->True,
+         PlotRangePadding->None,
+         Ticks->{Automatic, Automatic}], Offset[{0, 5}, {0., 1.}], {
+        Left, Bottom}, {1., 1.}], 
+       {Opacity[0], 
+        TagBox[PointBox[{Offset[{0, 5}, {0., 1.}], Offset[{0, 5}, {1., 2.}]}],
+         
+         Annotation[#, "WRI-GraphicsAlign-PlaceHolder"]& ]}}, {
+       AxisBox[LineBox[{
+         Offset[{0, 5}, {0., 1.}], 
+          Offset[{0, 5}, {0., 2.}]}], {-2.6041666666666665`, 
+        2.6041666666666665`},
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickLabels->Automatic,
+        TickLengths->Scaled[0.005],
+        TickPositions->{{{-4, -2, 0, 2, 4}}, None},
+        TicksStyle->{}], 
+       AxisBox[LineBox[{Offset[{0, 5}, {0., 1.}], Offset[{0, 5}, {1., 1.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None], 
+       AxisBox[LineBox[{Offset[{0, 5}, {0., 2.}], Offset[{0, 5}, {1., 2.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None], 
+       AxisBox[LineBox[{Offset[{0, 5}, {1., 1.}], Offset[{0, 5}, {1., 2.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None]}}, {{InsetBox[
+        GraphicsBox[{{}, {}},
+         AspectRatio->1.,
+         Axes->False,
+         AxesLabel->{None, None},
+         AxesOrigin->{0., 0.},
+         DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+         DisplayFunction->Identity,
+         Frame->False,
+         FrameLabel->{{None, None}, {None, None}},
+         FrameTicks->{{
+            Charting`TicksFunction[
+            "InteriorBegin", {
+             "TickSide" -> "Outside", "LabelSide" -> "Outside"}], Automatic}, {
+            Charting`TicksFunction[
+             UpTo[6], {"TickSide" -> "Outside", "LabelSide" -> "Outside"}], 
+            None}},
+         GridLines->{None, None},
+         GridLinesStyle->Directive[
+           GrayLevel[0.5, 0.4]],
+         ImagePadding->None,
+         ImageSize->{360., 360.},
+         Method->{
+          "DefaultBoundaryStyle" -> Automatic, 
+           "DefaultGraphicsInteraction" -> {
+            "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+             "Effects" -> {
+              "Highlight" -> {"ratio" -> 2}, 
+               "HighlightPoint" -> {"ratio" -> 2}, 
+               "Droplines" -> {
+                "freeformCursorMode" -> True, 
+                 "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+           "GridLinesInFront" -> True},
+         PlotInteractivity:>True,
+         PlotLabel->None,
+         PlotRange->{{-2.6041666666666665`, 
+          2.6041666666666665`}, {-2.6041666666666665`, 2.6041666666666665`}},
+         PlotRangeClipping->True,
+         PlotRangePadding->None,
+         Ticks->{Automatic, Automatic}], {0., 0.}, {
+        Left, Bottom}, {1., 1.}], 
+       {Opacity[0], 
+        TagBox[PointBox[{{0., 0.}, {1., 1.}}],
+         Annotation[#, "WRI-GraphicsAlign-PlaceHolder"]& ]}}, {
+       AxisBox[LineBox[{
+         Offset[{0, 0}, {0., 0.}], 
+          Offset[{0, 0}, {0., 1.}]}], {-2.6041666666666665`, 
+        2.6041666666666665`},
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickLabels->Automatic,
+        TickLengths->Scaled[0.005],
+        TickPositions->{{{-4, -2, 0, 2, 4}}, None},
+        TicksStyle->{}], 
+       AxisBox[LineBox[{
+         Offset[{0, 0}, {0., 0.}], 
+          Offset[{0, 0}, {1., 0.}]}], {-2.6041666666666665`, 
+        2.6041666666666665`},
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickLabels->Automatic,
+        TickLengths->Scaled[0.005],
+        TickPositions->{{{-4, -2, 0, 2, 4}}, None},
+        TicksStyle->{}], 
+       AxisBox[LineBox[{Offset[{0, 0}, {0., 1.}], Offset[{0, 0}, {1., 1.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None], 
+       AxisBox[LineBox[{Offset[{0, 0}, {1., 0.}], Offset[{0, 0}, {1., 1.}]}], 
+        Automatic,
+        AxisStyle->{},
+        DefaultBaseStyle->{"GraphicsFrame", Antialiasing -> False},
+        TickPositions->None]}}}, {
+     TagBox[{},
+      Deploy,
+      DefaultBaseStyle->"Deploy"], 
+     TagBox[{},
+      Deploy,
+      DefaultBaseStyle->"Deploy"]}}, 
+   {RGBColor[1, 0, 0], PointSize[0.025], PointBox[{{-1., 0}, {1., 0}}]}},
+  AspectRatio->1,
+  Background->None,
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  FrameLabel->{
+    FormBox["\"Re(z)\"", TraditionalForm], 
+    FormBox["\"Im(z)\"", TraditionalForm]},
+  ImageSize->{
+    UpTo[360], 
+    UpTo[700]},
+  PlotInteractivity:>True,
+  PlotLabel->FormBox[
+   "\"Stokes (blue) & Anti-Stokes (dashed) contours\"", 
+    TraditionalForm]]], "Output",
+ CellChangeTimes->{{4.0073114056577063`*^9, 4.007311430574891*^9}},
+ CellLabel->"Out[14]=",ExpressionUUID->"7af0e0b9-5715-4ec1-9624-0a9951c668cc"]
+}, Open  ]]
+},
+WindowSize->{808, 749},
+WindowMargins->{{12, Automatic}, {Automatic, 24}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"8412d0e8-3df1-4192-85bd-cc44dd14014e"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 292, 6, 29, "Input",ExpressionUUID->"40b0339a-d55e-4c97-be3d-b70843339be5"],
+Cell[849, 28, 298, 6, 29, "Input",ExpressionUUID->"06972551-8339-4d13-a3e4-d4f083de62d1"],
+Cell[1150, 36, 764, 22, 70, "Input",ExpressionUUID->"91b0bfe4-e374-4686-95fc-20d2e033ecab"],
+Cell[1917, 60, 920, 24, 70, "Input",ExpressionUUID->"79b49423-553f-4fb3-b181-c0e89fe61209"],
+Cell[2840, 86, 4605, 123, 274, "Input",ExpressionUUID->"2d693f2a-bbd2-49bb-bebf-1d7ac754a9c7"],
+Cell[CellGroupData[{
+Cell[7470, 213, 238, 4, 49, "Input",ExpressionUUID->"1d7f50e5-88dc-4f46-8eac-e1a63884b329"],
+Cell[7711, 219, 1014, 19, 59, "Message",ExpressionUUID->"a7437125-a725-403f-b40f-e6f3ac47e073"],
+Cell[8728, 240, 1014, 19, 59, "Message",ExpressionUUID->"1030b6e2-4450-41a6-bd31-1a4f5a66a4a8"],
+Cell[9745, 261, 12423, 310, 397, "Output",ExpressionUUID->"7af0e0b9-5715-4ec1-9624-0a9951c668cc"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
