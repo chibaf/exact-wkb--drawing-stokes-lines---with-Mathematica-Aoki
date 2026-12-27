@@ -16,4 +16,5 @@ https://arxiv.org/html/2208.05652v2
 neitzke/stokes-numerics  
 https://github.com/neitzke/stokes-numerics
 
+wkb-stokes3..nb  
 <img width="720" height="719" alt="Pasted Graphic" src="https://github.com/user-attachments/assets/68dcc114-ea80-4dc5-b884-ff8861befe4e" />
